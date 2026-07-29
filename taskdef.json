@@ -1,0 +1,15 @@
+{
+  "family": "dia6-p5-tarea",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "REEMPLAZAR_CON_ARN_ROL_EJECUCION",
+  "containerDefinitions": [
+    {
+      "name": "mi-app",
+      "image": "<IMAGE1_NAME>",
+      "portMappings": [{ "containerPort": 80 }]
+    }
+  ]
+}

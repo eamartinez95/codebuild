@@ -1,9 +1,7 @@
 version: 0.2
-
 phases:
   pre_build:
     commands:
-      - echo "Login en ECR..."
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REPOSITORIO_ECR
       - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-8)
   build:
@@ -12,4 +10,9 @@ phases:
   post_build:
     commands:
       - docker push $REPOSITORIO_ECR:$IMAGE_TAG
-      - echo "Imagen publicada -> $REPOSITORIO_ECR:$IMAGE_TAG"
+      - printf '{"ImageURI":"%s"}' "$REPOSITORIO_ECR:$IMAGE_TAG" > imageDetail.json
+artifacts:
+  files:
+    - imageDetail.json
+    - appspec.yaml
+    - taskdef.json
