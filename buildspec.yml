@@ -7,7 +7,7 @@ phases:
       - echo "Fase install - $(date)"
   pre_build:
     commands:
-      - echo "Commit en construcción -> $CODEBUILD_RESOLVED_SOURCE_VERSION"
+      - echo "Commit en construccion -> $CODEBUILD_RESOLVED_SOURCE_VERSION"
   build:
     commands:
       - echo "Fase build - generando artefacto de ejemplo"
