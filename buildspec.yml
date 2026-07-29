@@ -1,23 +1,15 @@
-# buildspec.yml (en la raíz del repositorio)
 version: 0.2
 
 phases:
-  install:
-    commands:
-      - echo "Fase install - $(date)"
   pre_build:
     commands:
-      - echo "Commit en construccion -> $CODEBUILD_RESOLVED_SOURCE_VERSION"
+      - echo "Login en ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REPOSITORIO_ECR
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-8)
   build:
     commands:
-      - echo "Fase build - generando artefacto de ejemplo"
-      - mkdir -p salida
-      - echo "Build exitoso -> $CODEBUILD_BUILD_ID" > salida/resultado.txt
+      - docker build -t $REPOSITORIO_ECR:$IMAGE_TAG .
   post_build:
     commands:
-      - echo "Estado final del build -> $CODEBUILD_BUILD_SUCCEEDING"
-
-artifacts:
-  files:
-    - resultado.txt
-  base-directory: salida
+      - docker push $REPOSITORIO_ECR:$IMAGE_TAG
+      - echo "Imagen publicada -> $REPOSITORIO_ECR:$IMAGE_TAG"
