@@ -12,7 +12,7 @@ phases:
     commands:
       - echo "Fase build - generando artefacto de ejemplo"
       - mkdir -p salida
-      - echo "Build exitoso: $CODEBUILD_BUILD_ID" > salida/resultado.txt
+      - echo "Build exitoso -> $CODEBUILD_BUILD_ID" > salida/resultado.txt
   post_build:
     commands:
       - echo "Estado final del build -> $CODEBUILD_BUILD_SUCCEEDING"
