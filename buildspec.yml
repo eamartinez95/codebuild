@@ -15,7 +15,7 @@ phases:
       - echo "Build exitoso: $CODEBUILD_BUILD_ID" > salida/resultado.txt
   post_build:
     commands:
-      - echo "Estado final del build: $CODEBUILD_BUILD_SUCCEEDING"
+      - echo "Estado final del build -> $CODEBUILD_BUILD_SUCCEEDING"
 
 artifacts:
   files:
