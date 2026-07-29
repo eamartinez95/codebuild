@@ -1,0 +1,23 @@
+# buildspec.yml (en la raíz del repositorio)
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Fase install - $(date)"
+  pre_build:
+    commands:
+      - echo "Commit en construcción -> $CODEBUILD_RESOLVED_SOURCE_VERSION"
+  build:
+    commands:
+      - echo "Fase build - generando artefacto de ejemplo"
+      - mkdir -p salida
+      - echo "Build exitoso: $CODEBUILD_BUILD_ID" > salida/resultado.txt
+  post_build:
+    commands:
+      - echo "Estado final del build: $CODEBUILD_BUILD_SUCCEEDING"
+
+artifacts:
+  files:
+    - resultado.txt
+  base-directory: salida
