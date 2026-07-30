@@ -12,7 +12,4 @@ phases:
       - docker push $REPOSITORIO_ECR:$IMAGE_TAG
       - printf '{"ImageURI":"%s"}' "$REPOSITORIO_ECR:$IMAGE_TAG" > imageDetail.json
 artifacts:
-  files:
-    - imageDetail.json
-    - appspec.yaml
-    - taskdef.json
+  files: [imageDetail.json, appspec.yaml, taskdef.json]

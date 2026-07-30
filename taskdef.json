@@ -1,15 +1,11 @@
 {
-  "family": "dia6-p5-tarea",
+  "family": "dia7-capstone-tarea",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "REEMPLAZAR_CON_ARN_ROL_EJECUCION",
+  "executionRoleArn": "arn:aws:iam::589636153005:role/dia7-capstone-aplicacion-RolEjecucionTarea-e3xgMezQvydD",
   "containerDefinitions": [
-    {
-      "name": "mi-app",
-      "image": "<IMAGE1_NAME>",
-      "portMappings": [{ "containerPort": 80 }]
-    }
+    { "name": "mi-app", "image": "<IMAGE1_NAME>", "portMappings": [{ "containerPort": 80 }] }
   ]
 }
